@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bounce Quest</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #292957,
+            #080812 70%
+        );
+
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   SCREENS
+===================================================== */
+
+.screen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* =====================================================
+   START / RESULT CARD
+===================================================== */
+
+.card {
+
+    width: 450px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,0.07);
+
+    border:
+        1px solid rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.5);
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+
+    font-size: 38px;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff4ecd,
+            #7b68ee,
+            #39e8ff
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+.subtitle {
+
+    margin-top: 8px;
+
+    color: #9999b8;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   NAME
+===================================================== */
+
+.name-box {
+
+    margin-top: 30px;
+
+    text-align: left;
+}
+
+.name-box label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+
+    color: #8888a5;
+
+    letter-spacing: 2px;
+}
+
+.name-box input {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.15);
+
+    background:
+        rgba(0,0,0,0.3);
+
+    color: white;
+
+    outline: none;
+
+    font-size: 16px;
+}
+
+.name-box input:focus {
+
+    border-color: #7b68ee;
+
+    box-shadow:
+        0 0 20px
+        rgba(123,104,238,0.4);
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.btn {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff4ecd,
+            #7b68ee
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(123,104,238,0.5);
+}
+
+.btn.secondary {
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.15);
+}
+
+
+/* =====================================================
+   LEADERBOARD
+===================================================== */
+
+.leaderboard {
+
+    margin-top: 30px;
+
+    text-align: left;
+}
+
+.leader-title {
+
+    margin-bottom: 10px;
+
+    color: #8888a5;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+.leader-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 8px 12px;
+
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(255,255,255,0.05);
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   GAME HEADER
+===================================================== */
+
+#gameScreen {
+
+    display: block;
+
+    padding: 0;
+}
+
+.game-header {
+
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 0 25px;
+
+    background:
+        rgba(5,5,18,0.95);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.1);
+}
+
+.player-info {
+
+    margin-right: auto;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.label {
+
+    color: #777793;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.value {
+
+    margin-top: 4px;
+
+    font-weight: bold;
+}
+
+.stat {
+
+    text-align: center;
+}
+
+.pause {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.15);
+
+    background:
+        rgba(255,255,255,0.07);
+
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   GAME AREA
+===================================================== */
+
+.game-wrapper {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding-top: 20px;
+}
+
+#gameArea {
+
+    width: 700px;
+
+    height: 500px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.15);
+
+    background:
+        radial-gradient(
+            circle at center,
+            #191936,
+            #07070e
+        );
+
+    box-shadow:
+        0 0 60px
+        rgba(123,104,238,0.15);
+}
+
+
+/* =====================================================
+   LEVEL THEME
+===================================================== */
+
+#gameArea.level1 {
+
+    background:
+        radial-gradient(
+            circle at center,
+            #18352f,
+            #070d0c
+        );
+}
+
+#gameArea.level2 {
+
+    background:
+        radial-gradient(
+            circle at center,
+            #291c42,
+            #080712
+        );
+}
+
+
+/* =====================================================
+   BALL
+===================================================== */
+
+#ball {
+
+    width: 18px;
+
+    height: 18px;
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            white,
+            #39e8ff 35%,
+            #6d63ff 75%
+        );
+
+    box-shadow:
+        0 0 15px #39e8ff,
+        0 0 30px
+        rgba(57,232,255,0.5);
+
+    z-index: 30;
+}
+
+
+/* =====================================================
+   PADDLE
+===================================================== */
+
+#paddle {
+
+    width: 110px;
+
+    height: 15px;
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 295px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff4ecd,
+            #7b68ee,
+            #39e8ff
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(123,104,238,0.6);
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   COINS
+===================================================== */
+
+.coin {
+
+    width: 23px;
+
+    height: 23px;
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fffbd0,
+            #ffd43b 45%,
+            #ff9800
+        );
+
+    border:
+        2px solid #fff1a8;
+
+    box-shadow:
+        0 0 10px #ffd43b,
+        0 0 25px
+        rgba(255,200,0,0.5);
+
+    z-index: 15;
+
+    animation:
+        coinFloat
+        0.8s
+        infinite
+        alternate;
+}
+
+@keyframes coinFloat {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.18);
+    }
+}
+
+
+/* =====================================================
+   OBSTACLES
+===================================================== */
+
+.obstacle {
+
+    position: absolute;
+
+    z-index: 12;
+
+    border-radius: 7px;
+}
+
+
+/* LEVEL 1 BLOCK */
+
+.block {
+
+    width: 85px;
+
+    height: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #48d7a1,
+            #22a878
+        );
+
+    box-shadow:
+        0 0 15px
+        rgba(60,220,160,0.4);
+}
+
+
+/* LEVEL 2 MOVING WALL */
+
+.moving-wall {
+
+    width: 110px;
+
+    height: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff4ecd,
+            #ff426e
+        );
+
+    box-shadow:
+        0 0 18px
+        rgba(255,60,130,0.5);
+}
+
+
+/* LEVEL 2 ROTATING */
+
+.rotator {
+
+    width: 45px;
+
+    height: 45px;
+
+    background:
+        linear-gradient(
+            45deg,
+            #ff3864,
+            #ff9d3c
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(255,70,80,0.5);
+}
+
+
+/* SPIKE */
+
+.spike {
+
+    width: 0;
+
+    height: 0;
+
+    border-left:
+        22px solid transparent;
+
+    border-right:
+        22px solid transparent;
+
+    border-bottom:
+        40px solid #ff426e;
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(255,60,100,0.7)
+        );
+}
+
+
+/* =====================================================
+   SPEED BOOST
+===================================================== */
+
+.speed-boost {
+
+    width: 26px;
+
+    height: 26px;
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            white,
+            #39e8ff,
+            #2875ff
+        );
+
+    box-shadow:
+        0 0 15px #39e8ff,
+        0 0 30px #2875ff;
+
+    z-index: 16;
+
+    animation:
+        boostPulse
+        0.6s
+        infinite
+        alternate;
+}
+
+@keyframes boostPulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.3);
+    }
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+#countdown {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    font-size: 90px;
+
+    font-weight: 900;
+
+    z-index: 100;
+
+    text-shadow:
+        0 0 30px #7b68ee;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   PAUSE
+===================================================== */
+
+#pauseOverlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(0,0,0,0.65);
+
+    z-index: 90;
+
+    font-size: 35px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   COMBO DISPLAY
+===================================================== */
+
+#comboDisplay {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 20px;
+
+    color: #ffd43b;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    z-index: 50;
+}
+
+
+/* =====================================================
+   LEVEL COMPLETE
+===================================================== */
+
+#levelComplete {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(4,15,12,0.88);
+
+    z-index: 110;
+}
+
+#levelComplete h1 {
+
+    font-size: 38px;
+
+    color: #48e0aa;
+
+    text-shadow:
+        0 0 20px
+        rgba(72,224,170,0.7);
+}
+
+#levelComplete p {
+
+    margin-top: 10px;
+
+    color: #aaa;
+}
+
+#nextLevelBtn {
+
+    width: 200px;
+}
+
+
+/* =====================================================
+   CONTROLS
+===================================================== */
+
+.controls {
+
+    margin-top: 12px;
+
+    color: #777793;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.result-icon {
+
+    font-size: 60px;
+
+    margin-bottom: 10px;
+}
+
+.final-score {
+
+    margin-top: 20px;
+
+    font-size: 50px;
+
+    font-weight: bold;
+
+    color: #39e8ff;
+}
+
+.rank {
+
+    margin-top: 10px;
+
+    color: #ffd43b;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:760px) {
+
+    #gameArea {
+
+        width: 95vw;
+
+        height: 65vh;
+    }
+
+    .game-header {
+
+        gap: 12px;
+
+        padding: 0 12px;
+    }
+
+    .card {
+
+        width: 95%;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     START SCREEN
+===================================================== -->
+
+<div
+    id="startScreen"
+    class="screen">
+
+    <div class="card">
+
+        <div class="logo">
+            ● BOUNCE QUEST
+        </div>
+
+        <div class="subtitle">
+            SURVIVE • COLLECT • CONQUER
+        </div>
+
+
+        <div class="name-box">
+
+            <label>
+                PLAYER NAME
+            </label>
+
+            <input
+                id="playerName"
+                type="text"
+                maxlength="15"
+                placeholder="Enter your name">
+
+        </div>
+
+
+        <button
+            id="startBtn"
+            class="btn">
+
+            START GAME
+
+        </button>
+
+
+        <div class="leaderboard">
+
+            <div class="leader-title">
+                🏆 TOP PLAYERS
+            </div>
+
+            <div id="leaderboardList"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GAME SCREEN
+===================================================== -->
+
+<div
+    id="gameScreen"
+    class="screen hidden">
+
+
+    <header class="game-header">
+
+
+        <div class="player-info">
+
+            <span class="label">
+                PLAYER
+            </span>
+
+            <span
+                id="displayName"
+                class="value">
+                Player
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span class="label">
+                SCORE
+            </span>
+
+            <span
+                id="score"
+                class="value">
+                0
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span class="label">
+                LEVEL
+            </span>
+
+            <span
+                id="level"
+                class="value">
+                1
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span class="label">
+                LIVES
+            </span>
+
+            <span
+                id="lives"
+                class="value">
+                ❤️❤️❤️
+            </span>
+
+        </div>
+
+
+        <button
+            id="pauseBtn"
+            class="pause">
+            ❚❚
+        </button>
+
+    </header>
+
+
+    <main class="game-wrapper">
+
+
+        <div id="gameArea">
+
+
+            <div
+                id="countdown">
+            </div>
+
+
+            <div
+                id="pauseOverlay"
+                class="hidden">
+                PAUSED
+            </div>
+
+
+            <div
+                id="comboDisplay">
+            </div>
+
+
+            <div
+                id="levelComplete"
+                class="hidden">
+
+                <h1>
+                    LEVEL COMPLETE!
+                </h1>
+
+                <p id="levelMessage">
+                    Great job!
+                </p>
+
+                <button
+                    id="nextLevelBtn"
+                    class="btn">
+                    NEXT LEVEL
+                </button>
+
+            </div>
+
+
+            <div id="ball"></div>
+
+            <div id="paddle"></div>
+
+
+        </div>
+
+
+        <div class="controls">
+
+            ← → MOVE
+            &nbsp;&nbsp; • &nbsp;&nbsp;
+            SPACE PAUSE
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     GAME OVER
+===================================================== -->
+
+<div
+    id="gameOverScreen"
+    class="screen hidden">
+
+    <div class="card">
+
+        <div class="result-icon">
+            💥
+        </div>
+
+        <h1>
+            GAME OVER
+        </h1>
+
+        <p
+            id="gameOverText"
+            style="
+            margin-top:10px;
+            color:#aaa;">
+        </p>
+
+
+        <div
+            id="finalScore"
+            class="final-score">
+            0
+        </div>
+
+
+        <div
+            id="finalRank"
+            class="rank">
+            🏆 RANK
+        </div>
+
+
+        <button
+            id="restartBtn"
+            class="btn">
+
+            PLAY AGAIN
+
+        </button>
+
+
+        <button
+            id="homeBtn"
+            class="btn secondary">
+
+            MAIN MENU
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const startScreen =
+    document.getElementById(
+        "startScreen"
+    );
+
+const gameScreen =
+    document.getElementById(
+        "gameScreen"
+    );
+
+const gameOverScreen =
+    document.getElementById(
+        "gameOverScreen"
+    );
+
+const startBtn =
+    document.getElementById(
+        "startBtn"
+    );
+
+const restartBtn =
+    document.getElementById(
+        "restartBtn"
+    );
+
+const homeBtn =
+    document.getElementById(
+        "homeBtn"
+    );
+
+const pauseBtn =
+    document.getElementById(
+        "pauseBtn"
+    );
+
+const nextLevelBtn =
+    document.getElementById(
+        "nextLevelBtn"
+    );
+
+const playerNameInput =
+    document.getElementById(
+        "playerName"
+    );
+
+const displayName =
+    document.getElementById(
+        "displayName"
+    );
+
+const scoreDisplay =
+    document.getElementById(
+        "score"
+    );
+
+const levelDisplay =
+    document.getElementById(
+        "level"
+    );
+
+const livesDisplay =
+    document.getElementById(
+        "lives"
+    );
+
+const ball =
+    document.getElementById(
+        "ball"
+    );
+
+const paddle =
+    document.getElementById(
+        "paddle"
+    );
+
+const gameArea =
+    document.getElementById(
+        "gameArea"
+    );
+
+const countdown =
+    document.getElementById(
+        "countdown"
+    );
+
+const pauseOverlay =
+    document.getElementById(
+        "pauseOverlay"
+    );
+
+const comboDisplay =
+    document.getElementById(
+        "comboDisplay"
+    );
+
+const levelComplete =
+    document.getElementById(
+        "levelComplete"
+    );
+
+const levelMessage =
+    document.getElementById(
+        "levelMessage"
+    );
+
+const leaderboardList =
+    document.getElementById(
+        "leaderboardList"
+    );
+
+const finalScore =
+    document.getElementById(
+        "finalScore"
+    );
+
+const finalRank =
+    document.getElementById(
+        "finalRank"
+    );
+
+const gameOverText =
+    document.getElementById(
+        "gameOverText"
+    );
+
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
+
+let playerName = "";
+
+let score = 0;
+
+let level = 1;
+
+let lives = 3;
+
+let ballX = 341;
+
+let ballY = 350;
+
+let ballSpeedX = 3;
+
+let ballSpeedY = -3;
+
+let paddleX = 295;
+
+let paddleSpeed = 7;
+
+let keys = {};
+
+let gameRunning = false;
+
+let paused = false;
+
+let countdownRunning = false;
+
+let coins = [];
+
+let obstacles = [];
+
+let speedBoost = null;
+
+let combo = 0;
+
+let boostActive = false;
+
+let boostTimer = null;
+
+
+/* =====================================================
+   LEADERBOARD
+===================================================== */
+
+function getLeaderboard() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "bounceLeaderboard"
+        )
+    ) || [];
+
+}
+
+
+function saveScore(
+    name,
+    scoreValue
+) {
+
+    let board =
+        getLeaderboard();
+
+
+    board.push({
+
+        name: name,
+
+        score: scoreValue
+
+    });
+
+
+    board.sort(
+        (a,b) =>
+            b.score - a.score
+    );
+
+
+    board =
+        board.slice(0,10);
+
+
+    localStorage.setItem(
+        "bounceLeaderboard",
+        JSON.stringify(board)
+    );
+
+
+    return board;
+
+}
+
+
+function showLeaderboard() {
+
+    let board =
+        getLeaderboard();
+
+
+    leaderboardList.innerHTML =
+        "";
+
+
+    if (
+        board.length === 0
+    ) {
+
+        leaderboardList.innerHTML =
+            `<div
+                style="color:#777793">
+                No scores yet
+             </div>`;
+
+        return;
+
+    }
+
+
+    board
+        .slice(0,5)
+        .forEach(
+            (player,index) => {
+
+                let medal = "";
+
+                if (
+                    index === 0
+                )
+                    medal = "🥇";
+
+                else if (
+                    index === 1
+                )
+                    medal = "🥈";
+
+                else if (
+                    index === 2
+                )
+                    medal = "🥉";
+
+                else
+                    medal =
+                        "#" +
+                        (index + 1);
+
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "leader-row";
+
+
+                row.innerHTML =
+                    `<span>
+                        ${medal}
+                        ${player.name}
+                    </span>
+
+                    <strong>
+                        ${player.score}
+                    </strong>`;
+
+
+                leaderboardList
+                    .appendChild(row);
+
+            }
+        );
+
+}
+
+
+showLeaderboard();
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+startBtn.addEventListener(
+    "click",
+    startGame
+);
+
+
+playerNameInput.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            startGame();
+
+        }
+
+    }
+);
+
+
+function startGame() {
+
+    playerName =
+        playerNameInput
+            .value
+            .trim();
+
+
+    if (
+        playerName === ""
+    ) {
+
+        playerNameInput.focus();
+
+        return;
+
+    }
+
+
+    score = 0;
+
+    level = 1;
+
+    lives = 3;
+
+    combo = 0;
+
+    paused = false;
+
+
+    displayName.textContent =
+        playerName;
+
+
+    updateUI();
+
+
+    startScreen
+        .classList
+        .add("hidden");
+
+
+    gameOverScreen
+        .classList
+        .add("hidden");
+
+
+    gameScreen
+        .classList
+        .remove("hidden");
+
+
+    setupLevel();
+
+}
+
+
+/* =====================================================
+   SETUP LEVEL
+===================================================== */
+
+function setupLevel() {
+
+    gameArea.classList.remove(
+        "level1",
+        "level2"
+    );
+
+
+    if (
+        level === 1
+    ) {
+
+        gameArea.classList.add(
+            "level1"
+        );
+
+    }
+
+    else {
+
+        gameArea.classList.add(
+            "level2"
+        );
+
+    }
+
+
+    clearObjects();
+
+
+    resetBall();
+
+
+    if (
+        level === 1
+    ) {
+
+        createLevel1();
+
+    }
+
+    else if (
+        level === 2
+    ) {
+
+        createLevel2();
+
+    }
+
+
+    levelComplete
+        .classList
+        .add("hidden");
+
+
+    startCountdown();
+
+}
+
+
+/* =====================================================
+   CLEAR OBJECTS
+===================================================== */
+
+function clearObjects() {
+
+    document
+        .querySelectorAll(
+            ".coin, .obstacle, .speed-boost"
+        )
+        .forEach(
+            element =>
+                element.remove()
+        );
+
+
+    coins = [];
+
+    obstacles = [];
+
+    speedBoost = null;
+
+}
+
+
+/* =====================================================
+   LEVEL 1
+===================================================== */
+
+function createLevel1() {
+
+    const coinPositions = [
+
+        [70,70],
+
+        [190,90],
+
+        [330,70],
+
+        [500,90],
+
+        [120,210],
+
+        [360,200],
+
+        [570,220],
+
+        [250,320]
+
+    ];
+
+
+    coinPositions.forEach(
+        position => {
+
+            createCoin(
+                position[0],
+                position[1]
+            );
+
+        }
+    );
+
+
+    createObstacle(
+        "block",
+        270,
+        140
+    );
+
+
+    createObstacle(
+        "block",
+        100,
+        300
+    );
+
+
+    createObstacle(
+        "block",
+        500,
+        330
+    );
+
+}
+
+
+/* =====================================================
+   LEVEL 2
+===================================================== */
+
+function createLevel2() {
+
+    const coinPositions = [
+
+        [60,70],
+
+        [180,120],
+
+        [330,70],
+
+        [520,120],
+
+        [100,230],
+
+        [300,250],
+
+        [560,240],
+
+        [200,350],
+
+        [450,350]
+
+    ];
+
+
+    coinPositions.forEach(
+        position => {
+
+            createCoin(
+                position[0],
+                position[1]
+            );
+
+        }
+    );
+
+
+    createObstacle(
+        "moving-wall",
+        100,
+        170
+    );
+
+
+    createObstacle(
+        "moving-wall",
+        450,
+        300
+    );
+
+
+    createObstacle(
+        "rotator",
+        250,
+        210
+    );
+
+
+    createObstacle(
+        "spike",
+        100,
+        390
+    );
+
+
+    createObstacle(
+        "spike",
+        560,
+        390
+    );
+
+
+    createSpeedBoost(
+        340,
+        370
+    );
+
+
+    ballSpeedX = 4;
+
+    ballSpeedY = -4;
+
+}
+
+
+/* =====================================================
+   CREATE COIN
+===================================================== */
+
+function createCoin(
+    x,
+    y
+) {
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.className =
+        "coin";
+
+
+    element.style.left =
+        x + "px";
+
+
+    element.style.top =
+        y + "px";
+
+
+    gameArea.appendChild(
+        element
+    );
+
+
+    coins.push({
+
+        element: element,
+
+        x: x,
+
+        y: y,
+
+        collected: false
+
+    });
+
+}
+
+
+/* =====================================================
+   CREATE OBSTACLE
+===================================================== */
+
+function createObstacle(
+    type,
+    x,
+    y
+) {
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.className =
+        "obstacle " + type;
+
+
+    element.style.left =
+        x + "px";
+
+
+    element.style.top =
+        y + "px";
+
+
+    gameArea.appendChild(
+        element
+    );
+
+
+    let width = 85;
+
+    let height = 25;
+
+
+    if (
+        type ===
+        "moving-wall"
+    ) {
+
+        width = 110;
+
+        height = 18;
+
+    }
+
+
+    if (
+        type ===
+        "rotator"
+    ) {
+
+        width = 45;
+
+        height = 45;
+
+    }
+
+
+    if (
+        type ===
+        "spike"
+    ) {
+
+        width = 44;
+
+        height = 40;
+
+    }
+
+
+    obstacles.push({
+
+        element: element,
+
+        type: type,
+
+        x: x,
+
+        y: y,
+
+        width: width,
+
+        height: height,
+
+        direction:
+            Math.random() > 0.5
+            ? 1
+            : -1
+
+    });
+
+}
+
+
+/* =====================================================
+   SPEED BOOST
+===================================================== */
+
+function createSpeedBoost(
+    x,
+    y
+) {
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.className =
+        "speed-boost";
+
+
+    element.style.left =
+        x + "px";
+
+
+    element.style.top =
+        y + "px";
+
+
+    gameArea.appendChild(
+        element
+    );
+
+
+    speedBoost = {
+
+        element: element,
+
+        x: x,
+
+        y: y,
+
+        collected: false
+
+    };
+
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+function startCountdown() {
+
+    countdownRunning = true;
+
+    gameRunning = false;
+
+
+    let count = 3;
+
+
+    countdown.textContent =
+        count;
+
+
+    const timer =
+        setInterval(
+            () => {
+
+                count--;
+
+
+                if (
+                    count > 0
+                ) {
+
+                    countdown.textContent =
+                        count;
+
+                }
+
+
+                else if (
+                    count === 0
+                ) {
+
+                    countdown.textContent =
+                        "GO!";
+
+                }
+
+
+                else {
+
+                    clearInterval(
+                        timer
+                    );
+
+
+                    countdown.textContent =
+                        "";
+
+
+                    countdownRunning =
+                        false;
+
+
+                    gameRunning =
+                        true;
+
+                }
+
+            },
+            800
+        );
+
+}
+
+
+/* =====================================================
+   RESET BALL
+===================================================== */
+
+function resetBall() {
+
+    ballX = 341;
+
+    ballY = 350;
+
+    paddleX = 295;
+
+
+    if (
+        level === 1
+    ) {
+
+        ballSpeedX = 3;
+
+        ballSpeedY = -3;
+
+    }
+
+    else {
+
+        ballSpeedX = 4;
+
+        ballSpeedY = -4;
+
+    }
+
+
+    ball.style.left =
+        ballX + "px";
+
+
+    ball.style.top =
+        ballY + "px";
+
+
+    paddle.style.left =
+        paddleX + "px";
+
+}
+
+
+/* =====================================================
+   UI
+===================================================== */
+
+function updateUI() {
+
+    scoreDisplay.textContent =
+        score;
+
+
+    levelDisplay.textContent =
+        level;
+
+
+    livesDisplay.textContent =
+        "❤️".repeat(lives) +
+        "🖤".repeat(
+            3 - lives
+        );
+
+
+    if (
+        combo > 1
+    ) {
+
+        comboDisplay.textContent =
+            "🔥 COMBO ×" +
+            combo;
+
+    }
+
+    else {
+
+        comboDisplay.textContent =
+            "";
+
+    }
+
+}
+
+
+/* =====================================================
+   KEYBOARD
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        keys[event.key] = true;
+
+
+        if (
+            event.code === "Space"
+        ) {
+
+            event.preventDefault();
+
+            togglePause();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    event => {
+
+        keys[event.key] = false;
+
+    }
+);
+
+
+/* =====================================================
+   PADDLE
+===================================================== */
+
+function movePaddle() {
+
+    if (
+        keys["ArrowLeft"]
+    ) {
+
+        paddleX -=
+            paddleSpeed;
+
+    }
+
+
+    if (
+        keys["ArrowRight"]
+    ) {
+
+        paddleX +=
+            paddleSpeed;
+
+    }
+
+
+    const max =
+        gameArea.clientWidth -
+        paddle.offsetWidth;
+
+
+    if (
+        paddleX < 0
+    ) {
+
+        paddleX = 0;
+
+    }
+
+
+    if (
+        paddleX > max
+    ) {
+
+        paddleX = max;
+
+    }
+
+
+    paddle.style.left =
+        paddleX + "px";
+
+}
+
+
+/* =====================================================
+   BALL
+===================================================== */
+
+function moveBall() {
+
+    ballX +=
+        ballSpeedX;
+
+    ballY +=
+        ballSpeedY;
+
+
+    /* LEFT */
+
+    if (
+        ballX <= 0
+    ) {
+
+        ballX = 0;
+
+        ballSpeedX =
+            Math.abs(
+                ballSpeedX
+            );
+
+    }
+
+
+    /* RIGHT */
+
+    if (
+        ballX +
+        ball.offsetWidth >=
+        gameArea.clientWidth
+    ) {
+
+        ballX =
+            gameArea.clientWidth -
+            ball.offsetWidth;
+
+
+        ballSpeedX =
+            -Math.abs(
+                ballSpeedX
+            );
+
+    }
+
+
+    /* TOP */
+
+    if (
+        ballY <= 0
+    ) {
+
+        ballY = 0;
+
+        ballSpeedY =
+            Math.abs(
+                ballSpeedY
+            );
+
+    }
+
+
+    /* PADDLE */
+
+    const paddleY =
+        gameArea.clientHeight -
+        paddle.offsetHeight -
+        20;
+
+
+    if (
+
+        ballY +
+        ball.offsetHeight >=
+        paddleY &&
+
+        ballY +
+        ball.offsetHeight <=
+        paddleY + 20 &&
+
+        ballX +
+        ball.offsetWidth >=
+        paddleX &&
+
+        ballX <=
+        paddleX +
+        paddle.offsetWidth &&
+
+        ballSpeedY > 0
+
+    ) {
+
+        ballY =
+            paddleY -
+            ball.offsetHeight;
+
+
+        ballSpeedY =
+            -Math.abs(
+                ballSpeedY
+            );
+
+
+        const paddleCenter =
+            paddleX +
+            paddle.offsetWidth / 2;
+
+
+        const ballCenter =
+            ballX +
+            ball.offsetWidth / 2;
+
+
+        const difference =
+            ballCenter -
+            paddleCenter;
+
+
+        ballSpeedX =
+            difference * 0.08;
+
+    }
+
+
+    checkCoinCollision();
+
+    checkObstacleCollision();
+
+    checkSpeedBoost();
+
+
+    /* BOTTOM */
+
+    if (
+        ballY >
+        gameArea.clientHeight
+    ) {
+
+        loseLife();
+
+    }
+
+
+    ball.style.left =
+        ballX + "px";
+
+
+    ball.style.top =
+        ballY + "px";
+
+}
+
+
+/* =====================================================
+   COIN COLLISION
+===================================================== */
+
+function checkCoinCollision() {
+
+    coins.forEach(
+        coin => {
+
+            if (
+                coin.collected
+            )
+                return;
+
+
+            if (
+
+                ballX <
+                coin.x + 23 &&
+
+                ballX +
+                ball.offsetWidth >
+                coin.x &&
+
+                ballY <
+                coin.y + 23 &&
+
+                ballY +
+                ball.offsetHeight >
+                coin.y
+
+            ) {
+
+                coin.collected =
+                    true;
+
+
+                coin.element.remove();
+
+
+                combo++;
+
+
+                score +=
+                    25 * combo;
+
+
+                updateUI();
+
+
+                checkLevelComplete();
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   OBSTACLE COLLISION
+===================================================== */
+
+function checkObstacleCollision() {
+
+    obstacles.forEach(
+        obstacle => {
+
+            if (
+
+                ballX <
+                obstacle.x +
+                obstacle.width &&
+
+                ballX +
+                ball.offsetWidth >
+                obstacle.x &&
+
+                ballY <
+                obstacle.y +
+                obstacle.height &&
+
+                ballY +
+                ball.offsetHeight >
+                obstacle.y
+
+            ) {
+
+                ballSpeedY *=
+                    -1;
+
+
+                score +=
+                    5;
+
+
+                combo++;
+
+
+                updateUI();
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   MOVE OBSTACLES
+===================================================== */
+
+function moveObstacles() {
+
+    obstacles.forEach(
+        obstacle => {
+
+
+            if (
+                obstacle.type ===
+                "moving-wall"
+            ) {
+
+                obstacle.x +=
+                    obstacle.direction *
+                    (1.5 +
+                    level * 0.3);
+
+
+                if (
+                    obstacle.x <= 30 ||
+                    obstacle.x >= 560
+                ) {
+
+                    obstacle.direction *=
+                        -1;
+
+                }
+
+
+                obstacle.element.style.left =
+                    obstacle.x + "px";
+
+            }
+
+
+            if (
+                obstacle.type ===
+                "rotator"
+            ) {
+
+                const angle =
+                    Date.now() / 5;
+
+                obstacle.element.style.transform =
+                    `rotate(${angle}deg)`;
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   SPEED BOOST COLLISION
+===================================================== */
+
+function checkSpeedBoost() {
+
+    if (
+        speedBoost === null ||
+        speedBoost.collected
+    )
+        return;
+
+
+    if (
+
+        ballX <
+        speedBoost.x + 26 &&
+
+        ballX +
+        ball.offsetWidth >
+        speedBoost.x &&
+
+        ballY <
+        speedBoost.y + 26 &&
+
+        ballY +
+        ball.offsetHeight >
+        speedBoost.y
+
+    ) {
+
+        speedBoost.collected =
+            true;
+
+
+        speedBoost.element.remove();
+
+
+        activateSpeedBoost();
+
+    }
+
+}
+
+
+/* =====================================================
+   SPEED BOOST
+===================================================== */
+
+function activateSpeedBoost() {
+
+    if (
+        boostTimer
+    ) {
+
+        clearTimeout(
+            boostTimer
+        );
+
+    }
+
+
+    boostActive = true;
+
+
+    ballSpeedX *= 1.6;
+
+    ballSpeedY *= 1.6;
+
+
+    score += 100;
+
+
+    updateUI();
+
+
+    boostTimer =
+        setTimeout(
+            () => {
+
+                ballSpeedX /= 1.6;
+
+                ballSpeedY /= 1.6;
+
+                boostActive = false;
+
+            },
+            5000
+        );
+
+}
+
+
+/* =====================================================
+   LEVEL COMPLETE
+===================================================== */
+
+function checkLevelComplete() {
+
+    const remaining =
+        coins.filter(
+            coin =>
+                !coin.collected
+        ).length;
+
+
+    if (
+        remaining === 0 &&
+        gameRunning
+    ) {
+
+        completeLevel();
+
+    }
+
+}
+
+
+function completeLevel() {
+
+    gameRunning = false;
+
+
+    levelMessage.textContent =
+        `You completed Level ${level}! Score: ${score}`;
+
+
+    levelComplete
+        .classList
+        .remove("hidden");
+
+}
+
+
+/* =====================================================
+   NEXT LEVEL
+===================================================== */
+
+nextLevelBtn.addEventListener(
+    "click",
+    () => {
+
+        level++;
+
+
+        if (
+            level > 2
+        ) {
+
+            endGameAsWinner();
+
+            return;
+
+        }
+
+
+        lives = 3;
+
+        combo = 0;
+
+
+        updateUI();
+
+
+        setupLevel();
+
+    }
+);
+
+
+/* =====================================================
+   LOSE LIFE
+===================================================== */
+
+function loseLife() {
+
+    lives--;
+
+    combo = 0;
+
+
+    updateUI();
+
+
+    if (
+        lives <= 0
+    ) {
+
+        gameOver();
+
+        return;
+
+    }
+
+
+    resetBall();
+
+
+    gameRunning = false;
+
+
+    startCountdown();
+
+}
+
+
+/* =====================================================
+   GAME OVER
+===================================================== */
+
+function gameOver() {
+
+    gameRunning = false;
+
+
+    const board =
+        saveScore(
+            playerName,
+            score
+        );
+
+
+    const rank =
+        board.findIndex(
+            player =>
+                player.name ===
+                playerName &&
+                player.score ===
+                score
+        ) + 1;
+
+
+    finalScore.textContent =
+        score;
+
+
+    finalRank.textContent =
+        getRankText(rank);
+
+
+    gameOverText.textContent =
+        `${playerName}, you reached Level ${level}.`;
+
+
+    gameScreen
+        .classList
+        .add("hidden");
+
+
+    gameOverScreen
+        .classList
+        .remove("hidden");
+
+
+    showLeaderboard();
+
+}
+
+
+function endGameAsWinner() {
+
+    gameRunning = false;
+
+
+    saveScore(
+        playerName,
+        score
+    );
+
+
+    finalScore.textContent =
+        score;
+
+
+    finalRank.textContent =
+        "👑 CHAMPION!";
+
+
+    gameOverText.textContent =
+        `${playerName}, you completed both levels!`;
+
+
+    gameScreen
+        .classList
+        .add("hidden");
+
+
+    gameOverScreen
+        .classList
+        .remove("hidden");
+
+
+    showLeaderboard();
+
+}
+
+
+function getRankText(rank) {
+
+    if (
+        rank === 1
+    )
+        return "🥇 RANK #1";
+
+    if (
+        rank === 2
+    )
+        return "🥈 RANK #2";
+
+    if (
+        rank === 3
+    )
+        return "🥉 RANK #3";
+
+
+    return "🏆 RANK #" + rank;
+
+}
+
+
+/* =====================================================
+   PAUSE
+===================================================== */
+
+pauseBtn.addEventListener(
+    "click",
+    togglePause
+);
+
+
+function togglePause() {
+
+    if (
+        !gameRunning
+    )
+        return;
+
+
+    paused =
+        !paused;
+
+
+    pauseOverlay
+        .classList
+        .toggle(
+            "hidden",
+            !paused
+        );
+
+
+    pauseBtn.textContent =
+        paused
+        ? "▶"
+        : "❚❚";
+
+}
+
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+restartBtn.addEventListener(
+    "click",
+    () => {
+
+        score = 0;
+
+        level = 1;
+
+        lives = 3;
+
+        combo = 0;
+
+        paused = false;
+
+
+        gameOverScreen
+            .classList
+            .add("hidden");
+
+
+        gameScreen
+            .classList
+            .remove("hidden");
+
+
+        updateUI();
+
+
+        setupLevel();
+
+    }
+);
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+homeBtn.addEventListener(
+    "click",
+    () => {
+
+        gameOverScreen
+            .classList
+            .add("hidden");
+
+
+        gameScreen
+            .classList
+            .add("hidden");
+
+
+        startScreen
+            .classList
+            .remove("hidden");
+
+
+        showLeaderboard();
+
+    }
+);
+
+
+/* =====================================================
+   GAME LOOP
+===================================================== */
+
+function gameLoop() {
+
+    if (
+        gameRunning &&
+        !paused &&
+        !countdownRunning
+    ) {
+
+        movePaddle();
+
+        moveBall();
+
+        moveObstacles();
+
+    }
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+
+gameLoop();
+
+</script>
+
+</body>
+
+</html>
